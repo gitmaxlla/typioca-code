@@ -23,7 +23,7 @@ make build
 Проверка работоспособности:
 
 1. Запустить `./execs/typioca` — открывается главное меню.
-2. Выбрать `Time run`, `15`, `Common words`, нажать Enter.
+2. Выбрать `Timer run`, `15`, `Common words`, нажать Enter.
 3. Ввести несколько слов и убедиться, что появился экран результатов с WPM,
    CPM и точностью.
 
@@ -86,7 +86,6 @@ git push origin master
 - [`docs/interface-contract.md`](docs/interface-contract.md) — контракт `typioca serve`.
 - [`docs/diagrams/`](docs/diagrams/) — исходники и PNG диаграмм.
 - [`docs/diagrams/code-map.png`](docs/diagrams/code-map.png) — карта кода для разработчика.
-- [`docs/demo-1min.md`](docs/demo-1min.md) — сценарий демо на одну минуту.
 
 ## Лицензия
 

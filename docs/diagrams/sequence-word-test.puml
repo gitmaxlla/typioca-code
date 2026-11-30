@@ -4,7 +4,7 @@ skinparam backgroundColor white
 skinparam shadowing false
 autonumber
 
-actor "Конечный пользователь" as User
+actor "Печатающий пользователь" as User
 participant "Главное меню\n(MainMenu)" as Menu
 participant "Тест по словам\n(WordCountBasedTest)" as Test
 participant "Генератор слов\n(WordsGenerator)" as Gen
