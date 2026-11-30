@@ -1,5 +1,25 @@
 # Журнал изменений
 
+## 1.1 — 30.11.2026
+
+Автоматические проверки проекта (лабораторная работа № 4).
+
+### Добавлено
+
+- `make test` в `src/Makefile`: запускает `go test ./...` и пересобирает отчёт
+  о покрытии в `tests/` (`coverage.out`, `coverage-func.txt`, `README.md`).
+- `tests/README.md`: описание проверок, отметка времени и покрытие по функциям.
+- `.github/workflows/release.yml`: по тегу `lab-*` собирается
+  `typioca-linux-amd64` и публикуется GitHub Release.
+
+### Изменено
+
+- CI разделён на два workflow: `test.yml` запускает `go vet` и `go test`
+  при push в любую ветку, кроме `main`/`master`; `build.yml` запускает
+  `make build-all` при pull request в `main`/`master`.
+- Удалён общий `.github/workflows/ci.yml`.
+- Удалены upstream-workflows AUR, Homebrew и winget.
+
 ## 1.0 — 30.11.2026
 
 Финальная версия документа требований (лабораторная работа № 2).
