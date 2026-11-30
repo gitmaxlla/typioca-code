@@ -1,5 +1,14 @@
 # Журнал изменений
 
+## 1.6 — 30.11.2026
+
+### Изменено
+
+- CI разделён на два workflow: `test.yml` запускает `go vet` и `go test`
+  при push в любую ветку, кроме `main`/`master`; `build.yml` запускает
+  `make build-all` при pull request в `main`/`master`.
+- Удалён общий `.github/workflows/ci.yml`.
+
 ## 1.5 — 20.11.2026
 
 ### Изменено
