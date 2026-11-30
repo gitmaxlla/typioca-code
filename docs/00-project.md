@@ -182,3 +182,29 @@ make build
 - `docs/01-requirements.md` — требования (lab-2).
 - `docs/diagrams/` — модели системы.
 - `issues/lab-1.md` — тексты issue для GitHub.
+
+## 16. Защита ветки master
+
+Ветка master защищена от прямых push через политику
+CODEOWNERS, при попытке нарушить правило обновления
+отклоняются upstream:
+
+```bash
+$ git checkout master
+
+Switched to branch 'master'
+Your branch is ahead of 'origin/master' by 7 commits.
+  (use "git push" to publish your local commits)
+
+$ git push
+
+Total 0 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: error: GH013: Repository rule violations found for refs/heads/master.
+remote: Review all repository rules at https://github.com/gitmaxlla/typioca-code/rules?ref=refs%2Fheads%2Fmaster
+remote: 
+remote: - Changes must be made through a pull request.
+remote: 
+To github.com:gitmaxlla/typioca-code.git
+ ! [remote rejected] master -> master (push declined due to repository rule violations)
+error: failed to push some refs to 'github.com:gitmaxlla/typioca-code.git'
+```
