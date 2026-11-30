@@ -4,9 +4,9 @@ skinparam backgroundColor white
 skinparam shadowing false
 left to right direction
 
-actor "Конечный пользователь" as user
-actor "Автор наборов слов" as author
-actor "Администратор инсталляции" as admin
+actor "Печатающий пользователь" as user
+actor "Автор наборов" as author
+actor "Администратор" as admin
 
 rectangle "typioca" {
   usecase "FR-1\nПройти тест на время" as uc1

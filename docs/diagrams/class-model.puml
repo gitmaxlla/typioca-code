@@ -44,5 +44,5 @@ class TestResult {
 WordList o-- WordSource : содержит
 TestSession --> WordList : использует
 TestSession --> Layout : применяет
-TestSession "1" --> "*" TestResult : порождает
+TestSession "1" --> "1" TestResult : порождает
 @enduml
