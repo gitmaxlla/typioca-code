@@ -1,0 +1,8 @@
+{
+  "metadata": {"name": "fr9-error", "size": 3, "packagedAt": "2026-12-07T00:00:00Z", "version": 1, "shuffle": false},
+  "words": [
+    { "text": "func broken", "color": "#zzzzzz" },
+    { "text": "return \"x\"", "colors": [["missing", "#C678DD"], ["\"x\"", "#98C379"]] },
+    { "text": "}", "colors": [["}", "#12345"]] }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "metadata": {"name": "fr9-success", "size": 3, "packagedAt": "2026-12-07T00:00:00Z", "version": 1, "shuffle": false},
+  "words": [
+    { "text": "func main() {", "colors": [["func", "#C678DD"], ["main", "#61AFEF"], ["()", "#ABB2BF"], ["{", "#ABB2BF"]] },
+    { "text": "    fmt.Println(\"hi\")", "colors": [["fmt", "#E06C75"], ["Println", "#61AFEF"], ["\"hi\"", "#98C379"]] },
+    "}"
+  ]
+}
