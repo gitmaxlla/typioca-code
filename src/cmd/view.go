@@ -222,7 +222,7 @@ func (m model) View() string {
 		words := "words: " + style(state.results.wordList, m.styles.greener)
 
 		miscStatsLine1 := fmt.Sprintf("%s %s %s %s", accuracy, deltaWpm, rawWpmShow, givenTime)
-		miscStatsLine2 := words
+		miscStatsLine2 := "cpm: " + style(strconv.Itoa(state.results.cpm), m.styles.greener) + " " + words
 
 		miscStatsLine1Len := len(dropAnsiCodes(miscStatsLine1))
 		plotData := append(state.wpmEachSecond, float64(state.results.wpm))
@@ -241,7 +241,7 @@ func (m model) View() string {
 		words := "words: " + style(state.results.wordList, m.styles.greener)
 
 		miscStatsLine1 := fmt.Sprintf("%s %s %s %s", accuracy, deltaWpm, rawWpmShow, givenTime)
-		miscStatsLine2 := wordCnt + " " + words
+		miscStatsLine2 := wordCnt + " cpm: " + style(strconv.Itoa(state.results.cpm), m.styles.greener) + " " + words
 
 		miscStatsLine1Len := len(dropAnsiCodes(miscStatsLine1))
 
@@ -261,7 +261,7 @@ func (m model) View() string {
 		words := "sentences: " + style(state.results.wordList, m.styles.greener)
 
 		miscStatsLine1 := fmt.Sprintf("%s %s %s %s", accuracy, deltaWpm, rawWpmShow, givenTime)
-		miscStatsLine2 := sentenceCnt + " " + words
+		miscStatsLine2 := sentenceCnt + " cpm: " + style(strconv.Itoa(state.results.cpm), m.styles.greener) + " " + words
 
 		miscStatsLine1Len := len(dropAnsiCodes(miscStatsLine1))
 		plotData := append(state.wpmEachSecond, float64(state.results.wpm))
