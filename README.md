@@ -158,6 +158,7 @@ Built with [bubbletea](https://github.com/charmbracelet/bubbletea)
 | Подсветка синтаксиса | есть |
 | Тесты | есть |
 | CI | есть |
+| Запуск в Docker | есть |
 
 ### Свой набор с подсветкой
 
@@ -191,3 +192,23 @@ make test
 ```
 
 `make test` дополнительно обновляет отчёт о покрытии в `tests/`.
+
+### Запуск в Docker
+
+Сервер SSH-режима собирается и запускается одной командой:
+
+```bash
+docker compose up --build -d app
+ssh -p 2229 <host>
+```
+
+Порт `2229`, ключ хоста и история результатов лежат в томе `typioca-data`,
+поэтому контейнер можно пересоздавать без потери данных. Тесты запускаются
+в отдельном образе, без Go на машине:
+
+```bash
+docker compose run --build --rm -T tests
+```
+
+Команда печатает `PASSED: N` и завершается с кодом `go test`. Подробности —
+в `docs/04-testing.md` и `docs/05-deployment.md`.
