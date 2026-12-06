@@ -39,6 +39,7 @@ type Styles struct {
 	stoppedTimer StringStyle
 	greener      StringStyle
 	faintGreen   StringStyle
+	syntax       func(hex string) StringStyle
 }
 
 type model struct {
@@ -149,6 +150,7 @@ type MainMenu struct {
 
 type TestBase struct {
 	wordsToEnter  []rune
+	inColors      []string
 	inputBuffer   []rune
 	wpmEachSecond []float64
 	rawInputCnt   int // Should not be reduced

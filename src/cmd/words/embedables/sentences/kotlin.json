@@ -1,0 +1,20 @@
+{
+  "metadata": {"name": "Kotlin", "size": 15, "packagedAt": "2026-12-07T00:00:00Z", "version": 1, "shuffle": false},
+  "words": [
+    { "text": "package demo", "colors": [["package", "#C678DD"], ["demo", "#E06C75"]] },
+    { "text": "data class User(val name: String, val age: Int)", "colors": [["data", "#C678DD"], ["class", "#C678DD"], ["User", "#61AFEF"], ["(", "#ABB2BF"], ["val", "#C678DD"], ["name", "#E06C75"], [":", "#ABB2BF"], ["String", "#E5C07B"], [",", "#ABB2BF"], ["val", "#C678DD"], ["age", "#E06C75"], [":", "#ABB2BF"], ["Int", "#E5C07B"], [")", "#ABB2BF"]] },
+    { "text": "fun main() {", "colors": [["fun", "#C678DD"], ["main", "#61AFEF"], ["(", "#ABB2BF"], [")", "#ABB2BF"], ["{", "#ABB2BF"]] },
+    { "text": "    val user = User(\"Anna\", 28)", "colors": [["val", "#C678DD"], ["user", "#E06C75"], ["=", "#ABB2BF"], ["User", "#61AFEF"], ["(", "#ABB2BF"], ["\"Anna\"", "#98C379"], [",", "#ABB2BF"], ["28", "#D19A66"], [")", "#ABB2BF"]] },
+    { "text": "    // greet the new user", "colors": [["// greet the new user", "#7F848E"]] },
+    { "text": "    println(\"Hello, ${user.name}\")", "colors": [["println", "#61AFEF"], ["(", "#ABB2BF"], ["\"Hello, ${user.name}\"", "#98C379"], [")", "#ABB2BF"]] },
+    { "text": "    if (user.age >= 18) {", "colors": [["if", "#C678DD"], ["(", "#ABB2BF"], ["user", "#E06C75"], [".", "#ABB2BF"], ["age", "#E06C75"], [">", "#ABB2BF"], ["=", "#ABB2BF"], ["18", "#D19A66"], [")", "#ABB2BF"], ["{", "#ABB2BF"]] },
+    { "text": "        println(\"adult\")", "colors": [["println", "#61AFEF"], ["(", "#ABB2BF"], ["\"adult\"", "#98C379"], [")", "#ABB2BF"]] },
+    { "text": "    } else {", "colors": [["}", "#ABB2BF"], ["else", "#C678DD"], ["{", "#ABB2BF"]] },
+    { "text": "        println(\"minor\")", "colors": [["println", "#61AFEF"], ["(", "#ABB2BF"], ["\"minor\"", "#98C379"], [")", "#ABB2BF"]] },
+    { "text": "    }", "colors": [["}", "#ABB2BF"]] },
+    { "text": "    val numbers = listOf(1, 2, 3)", "colors": [["val", "#C678DD"], ["numbers", "#E06C75"], ["=", "#ABB2BF"], ["listOf", "#61AFEF"], ["(", "#ABB2BF"], ["1", "#D19A66"], [",", "#ABB2BF"], ["2", "#D19A66"], [",", "#ABB2BF"], ["3", "#D19A66"], [")", "#ABB2BF"]] },
+    { "text": "    val total = numbers.sum()", "colors": [["val", "#C678DD"], ["total", "#E06C75"], ["=", "#ABB2BF"], ["numbers", "#E06C75"], [".", "#ABB2BF"], ["sum", "#61AFEF"], ["(", "#ABB2BF"], [")", "#ABB2BF"]] },
+    { "text": "    println(\"total: $total\")", "colors": [["println", "#61AFEF"], ["(", "#ABB2BF"], ["\"total: $total\"", "#98C379"], [")", "#ABB2BF"]] },
+    { "text": "}", "colors": [["}", "#ABB2BF"]] }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "metadata": {"name": "Rust", "size": 15, "packagedAt": "2026-12-07T00:00:00Z", "version": 1, "shuffle": false},
+  "words": [
+    { "text": "use std::fmt;", "colors": [["use", "#C678DD"], ["std", "#E06C75"], [":", "#ABB2BF"], [":", "#ABB2BF"], ["fmt", "#E06C75"], [";", "#ABB2BF"]] },
+    { "text": "fn main() {", "colors": [["fn", "#C678DD"], ["main", "#61AFEF"], ["(", "#ABB2BF"], [")", "#ABB2BF"], ["{", "#ABB2BF"]] },
+    { "text": "    let mut total = 0;", "colors": [["let", "#C678DD"], ["mut", "#C678DD"], ["total", "#E06C75"], ["=", "#ABB2BF"], ["0", "#D19A66"], [";", "#ABB2BF"]] },
+    { "text": "    for value in 1..=5 {", "colors": [["for", "#C678DD"], ["value", "#E06C75"], ["in", "#C678DD"], ["1..", "#D19A66"], ["=", "#ABB2BF"], ["5", "#D19A66"], ["{", "#ABB2BF"]] },
+    { "text": "        total += value;", "colors": [["total", "#E06C75"], ["+", "#ABB2BF"], ["=", "#ABB2BF"], ["value", "#E06C75"], [";", "#ABB2BF"]] },
+    { "text": "    }", "colors": [["}", "#ABB2BF"]] },
+    { "text": "    println!(\"total: {}\", total);", "colors": [["println!", "#61AFEF"], ["(", "#ABB2BF"], ["\"total: {}\"", "#98C379"], [",", "#ABB2BF"], ["total", "#E06C75"], [")", "#ABB2BF"], [";", "#ABB2BF"]] },
+    { "text": "    // print a friendly message", "colors": [["// print a friendly message", "#7F848E"]] },
+    { "text": "    let name = \"Rust\";", "colors": [["let", "#C678DD"], ["name", "#E06C75"], ["=", "#ABB2BF"], ["\"Rust\"", "#98C379"], [";", "#ABB2BF"]] },
+    { "text": "    if total > 10 {", "colors": [["if", "#C678DD"], ["total", "#E06C75"], [">", "#ABB2BF"], ["10", "#D19A66"], ["{", "#ABB2BF"]] },
+    { "text": "        println!(\"{} is ready\", name);", "colors": [["println!", "#61AFEF"], ["(", "#ABB2BF"], ["\"{} is ready\"", "#98C379"], [",", "#ABB2BF"], ["name", "#E06C75"], [")", "#ABB2BF"], [";", "#ABB2BF"]] },
+    { "text": "    }", "colors": [["}", "#ABB2BF"]] },
+    { "text": "    let numbers: Vec<i32> = vec![1, 2, 3];", "colors": [["let", "#C678DD"], ["numbers", "#E06C75"], [":", "#ABB2BF"], ["Vec", "#E5C07B"], ["<", "#ABB2BF"], ["i32", "#E5C07B"], [">", "#ABB2BF"], ["=", "#ABB2BF"], ["vec!", "#61AFEF"], ["[", "#ABB2BF"], ["1", "#D19A66"], [",", "#ABB2BF"], ["2", "#D19A66"], [",", "#ABB2BF"], ["3", "#D19A66"], ["]", "#ABB2BF"], [";", "#ABB2BF"]] },
+    { "text": "    assert!(total == 15);", "colors": [["assert!", "#61AFEF"], ["(", "#ABB2BF"], ["total", "#E06C75"], ["=", "#ABB2BF"], ["=", "#ABB2BF"], ["15", "#D19A66"], [")", "#ABB2BF"], [";", "#ABB2BF"]] },
+    { "text": "}", "colors": [["}", "#ABB2BF"]] }
+  ]
+}

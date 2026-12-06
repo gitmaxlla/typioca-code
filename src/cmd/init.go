@@ -96,16 +96,7 @@ func initTimerBasedTest(settings TimerBasedTestSettings, mainMenu MainMenu) Time
 			isRunning: false,
 			timedout:  false,
 		},
-		base: TestBase{
-			wordsToEnter: mainMenu.timeBasedGenerator.Generate(settings.wordListSelections[settings.wordListCursor].generatorKey),
-			inputBuffer:  make([]rune, 0),
-			rawInputCnt:  0,
-			mistakes: mistakes{
-				mistakesAt:     make(map[int]bool, 0),
-				rawMistakesCnt: 0,
-			},
-			cursor: 0,
-		},
+		base:      newTestBase(mainMenu.timeBasedGenerator.Generate(settings.wordListSelections[settings.wordListCursor].generatorKey)),
 		completed: false,
 		mainMenu:  mainMenu,
 	}
@@ -119,16 +110,7 @@ func initWordCountBasedTest(settings WordCountBasedTestSettings, mainMenu MainMe
 			stopwatch: stopwatch.New(),
 			isRunning: false,
 		},
-		base: TestBase{
-			wordsToEnter: mainMenu.wordCountGenerator.Generate(settings.wordListSelections[settings.wordListCursor].generatorKey),
-			inputBuffer:  make([]rune, 0),
-			rawInputCnt:  0,
-			mistakes: mistakes{
-				mistakesAt:     make(map[int]bool, 0),
-				rawMistakesCnt: 0,
-			},
-			cursor: 0,
-		},
+		base:      newTestBase(mainMenu.wordCountGenerator.Generate(settings.wordListSelections[settings.wordListCursor].generatorKey)),
 		completed: false,
 		mainMenu:  mainMenu,
 	}
@@ -142,18 +124,23 @@ func initSentenceCountBasedTest(settings SentenceCountBasedTestSettings, mainMen
 			stopwatch: stopwatch.New(),
 			isRunning: false,
 		},
-		base: TestBase{
-			wordsToEnter: mainMenu.sentenceCountGenerator.Generate(settings.sentenceListSelections[settings.sentenceListCursor].generatorKey),
-			inputBuffer:  make([]rune, 0),
-			rawInputCnt:  0,
-			mistakes: mistakes{
-				mistakesAt:     make(map[int]bool, 0),
-				rawMistakesCnt: 0,
-			},
-			cursor: 0,
-		},
+		base:      newTestBase(mainMenu.sentenceCountGenerator.Generate(settings.sentenceListSelections[settings.sentenceListCursor].generatorKey)),
 		completed: false,
 		mainMenu:  mainMenu,
+	}
+}
+
+func newTestBase(generated words.Generated) TestBase {
+	return TestBase{
+		wordsToEnter: generated.Text,
+		inColors:     generated.Colors,
+		inputBuffer:  make([]rune, 0),
+		rawInputCnt:  0,
+		mistakes: mistakes{
+			mistakesAt:     make(map[int]bool, 0),
+			rawMistakesCnt: 0,
+		},
+		cursor: 0,
 	}
 }
 
@@ -279,6 +266,11 @@ func initialModel(profile termenv.Profile, fore termenv.Color, width, height int
 			},
 			faintGreen: func(str string) termenv.Style {
 				return termenv.String(str).Foreground(profile.Color("10")).Faint()
+			},
+			syntax: func(hex string) StringStyle {
+				return func(str string) termenv.Style {
+					return termenv.String(str).Foreground(profile.Color(hex))
+				}
 			},
 		},
 	}

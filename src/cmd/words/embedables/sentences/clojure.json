@@ -1,0 +1,20 @@
+{
+  "metadata": {"name": "Clojure", "size": 15, "packagedAt": "2026-12-07T00:00:00Z", "version": 1, "shuffle": false},
+  "words": [
+    { "text": "(ns demo.core)", "colors": [["(", "#ABB2BF"], ["ns", "#C678DD"], ["demo", "#E06C75"], [".", "#ABB2BF"], ["core", "#E06C75"], [")", "#ABB2BF"]] },
+    { "text": "(defn square [x]", "colors": [["(", "#ABB2BF"], ["defn", "#C678DD"], ["square", "#61AFEF"], ["[", "#ABB2BF"], ["x", "#E06C75"], ["]", "#ABB2BF"]] },
+    { "text": "  (* x x))", "colors": [["(", "#ABB2BF"], ["*", "#ABB2BF"], ["x", "#E06C75"], ["x", "#E06C75"], [")", "#ABB2BF"], [")", "#ABB2BF"]] },
+    { "text": "(defn greet [name]", "colors": [["(", "#ABB2BF"], ["defn", "#C678DD"], ["greet", "#61AFEF"], ["[", "#ABB2BF"], ["name", "#E06C75"], ["]", "#ABB2BF"]] },
+    { "text": "  ;; build a greeting", "colors": [[";; build a greeting", "#7F848E"]] },
+    { "text": "  (str \"Hello, \" name))", "colors": [["(", "#ABB2BF"], ["str", "#61AFEF"], ["\"Hello, \"", "#98C379"], ["name", "#E06C75"], [")", "#ABB2BF"], [")", "#ABB2BF"]] },
+    { "text": "(def numbers [1 2 3 4])", "colors": [["(", "#ABB2BF"], ["def", "#C678DD"], ["numbers", "#E06C75"], ["[", "#ABB2BF"], ["1", "#D19A66"], ["2", "#D19A66"], ["3", "#D19A66"], ["4", "#D19A66"], ["]", "#ABB2BF"], [")", "#ABB2BF"]] },
+    { "text": "(def squares (map square numbers))", "colors": [["(", "#ABB2BF"], ["def", "#C678DD"], ["squares", "#61AFEF"], ["(", "#ABB2BF"], ["map", "#61AFEF"], ["square", "#61AFEF"], ["numbers", "#E06C75"], [")", "#ABB2BF"], [")", "#ABB2BF"]] },
+    { "text": "(println \"squares:\" squares)", "colors": [["(", "#ABB2BF"], ["println", "#61AFEF"], ["\"squares:\"", "#98C379"], ["squares", "#E06C75"], [")", "#ABB2BF"]] },
+    { "text": "(defn adult? [age]", "colors": [["(", "#ABB2BF"], ["defn", "#C678DD"], ["adult?", "#E06C75"], ["[", "#ABB2BF"], ["age", "#E06C75"], ["]", "#ABB2BF"]] },
+    { "text": "  (>= age 18))", "colors": [["(", "#ABB2BF"], [">", "#ABB2BF"], ["=", "#ABB2BF"], ["age", "#E06C75"], ["18", "#D19A66"], [")", "#ABB2BF"], [")", "#ABB2BF"]] },
+    { "text": "(if (adult? 20)", "colors": [["(", "#ABB2BF"], ["if", "#C678DD"], ["(", "#ABB2BF"], ["adult?", "#E06C75"], ["20", "#D19A66"], [")", "#ABB2BF"]] },
+    { "text": "  (println \"adult\")", "colors": [["(", "#ABB2BF"], ["println", "#61AFEF"], ["\"adult\"", "#98C379"], [")", "#ABB2BF"]] },
+    { "text": "  (println \"minor\"))", "colors": [["(", "#ABB2BF"], ["println", "#61AFEF"], ["\"minor\"", "#98C379"], [")", "#ABB2BF"], [")", "#ABB2BF"]] },
+    { "text": "(println (greet \"Clojure\"))", "colors": [["(", "#ABB2BF"], ["println", "#61AFEF"], ["(", "#ABB2BF"], ["greet", "#61AFEF"], ["\"Clojure\"", "#98C379"], [")", "#ABB2BF"], [")", "#ABB2BF"]] }
+  ]
+}

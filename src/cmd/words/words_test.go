@@ -36,7 +36,7 @@ func TestGeneratePicksRequestedAmountFromList(t *testing.T) {
 	generator := NewGenerator([]string{path})
 	generator.Count = 25
 
-	got := strings.Fields(string(generator.Generate(path)))
+	got := strings.Fields(string(generator.Generate(path).Text))
 	if len(got) != 25 {
 		t.Fatalf("expected 25 words, got %d: %v", len(got), got)
 	}
@@ -61,7 +61,7 @@ func TestGenerateLimitsRequestToAvailableWords(t *testing.T) {
 	generator := NewGenerator([]string{path})
 	generator.Count = 1000
 
-	got := strings.Fields(string(generator.Generate(path)))
+	got := strings.Fields(string(generator.Generate(path).Text))
 	if len(got) != len(source) {
 		t.Fatalf("expected all %d available words, got %d: %v", len(source), len(got), got)
 	}

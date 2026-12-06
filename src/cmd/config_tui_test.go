@@ -139,8 +139,8 @@ func TestToggleConfigHandlesTenConsecutiveChanges(t *testing.T) {
 		enabled = !enabled
 
 		persisted := waitForEmbeddedEnabled(t, configPath, enabled)
-		if len(persisted.EmbededWordLists) != 2 {
-			t.Fatalf("change %d: expected two embedded word lists, got %d", i, len(persisted.EmbededWordLists))
+		if len(persisted.EmbededWordLists) != len(defaultConfig().EmbededWordLists) {
+			t.Fatalf("change %d: expected %d embedded word lists, got %d", i, len(defaultConfig().EmbededWordLists), len(persisted.EmbededWordLists))
 		}
 	}
 

@@ -12,7 +12,7 @@ import (
 	"github.com/kirsle/configdir"
 )
 
-const currentConfigVersion = 4
+const currentConfigVersion = 5
 
 func ReadConfig() Config {
 	var config Config
@@ -241,6 +241,11 @@ func defaultConfig() Config {
 		EmbededWordLists: []EmbededWordList{
 			{"Common words", false, true},
 			{"Frankenstein sentences", true, true},
+			{"Go", true, true},
+			{"Rust", true, true},
+			{"Swift", true, true},
+			{"Kotlin", true, true},
+			{"Clojure", true, true},
 		},
 		WordLists: []WordList{
 			defaultWordList(cachePath, "Frankenstein words", "frankenstein.json", true, false),

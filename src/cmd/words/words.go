@@ -2,10 +2,12 @@ package words
 
 import (
 	"bufio"
+	"bytes"
 	_ "embed"
 	"encoding/json"
 	"math/rand"
 	"os"
+	"regexp"
 	"strings"
 	"time"
 )
@@ -15,11 +17,54 @@ type Metadata struct {
 	Size       int
 	PackagedAt string //Use some kind of date type here?
 	Version    int
+	Shuffle    *bool
+}
+
+// Span is a piece of an entry with its own color, for example ["func", "#C678DD"].
+type Span [2]string
+
+// WordEntry is one line or word of a list. Text is always present; Color paints
+// the whole entry, and Spans paint parts of it.
+type WordEntry struct {
+	Text  string
+	Color string
+	Spans []Span
+}
+
+func (entry *WordEntry) UnmarshalJSON(data []byte) error {
+	data = bytes.TrimSpace(data)
+	if len(data) == 0 {
+		return nil
+	}
+	if data[0] == '"' {
+		return json.Unmarshal(data, &entry.Text)
+	}
+
+	var raw struct {
+		Text   string `json:"text"`
+		Color  string `json:"color"`
+		Colors []Span `json:"colors"`
+	}
+	if err := json.Unmarshal(data, &raw); err != nil {
+		return err
+	}
+
+	entry.Text = raw.Text
+	entry.Color = raw.Color
+	entry.Spans = raw.Colors
+	return nil
 }
 
 type WordSource struct {
 	Metadata Metadata
-	Words    []string
+	Words    []WordEntry
+}
+
+// Generated is the text of a test together with the syntax color of every rune.
+// Colors has the same length as Text; an empty color means no syntax color.
+type Generated struct {
+	Text   []rune
+	Colors []string
 }
 
 //go:embed embedables/words/common-english.json
@@ -27,6 +72,21 @@ var commonEnglish string
 
 //go:embed embedables/sentences/frankenstein.json
 var frankensteinSentences string
+
+//go:embed embedables/sentences/go.json
+var goSentences string
+
+//go:embed embedables/sentences/rust.json
+var rustSentences string
+
+//go:embed embedables/sentences/swift.json
+var swiftSentences string
+
+//go:embed embedables/sentences/kotlin.json
+var kotlinSentences string
+
+//go:embed embedables/sentences/clojure.json
+var clojureSentences string
 
 func init() {
 	seed := time.Now().UnixNano()
@@ -46,15 +106,19 @@ func check(e error) {
 }
 
 func addEmbededSource(sources map[string]WordSource) map[string]WordSource {
-	var wordSource WordSource
-	err := json.Unmarshal([]byte(commonEnglish), &wordSource)
-	check(err)
-	var sentenceSource WordSource
-	err = json.Unmarshal([]byte(frankensteinSentences), &sentenceSource)
-	check(err)
+	add := func(name string, raw string) {
+		var source WordSource
+		check(json.Unmarshal([]byte(raw), &source))
+		sources[name] = source
+	}
 
-	sources["Common words"] = wordSource
-	sources["Frankenstein sentences"] = sentenceSource
+	add("Common words", commonEnglish)
+	add("Frankenstein sentences", frankensteinSentences)
+	add("Go", goSentences)
+	add("Rust", rustSentences)
+	add("Swift", swiftSentences)
+	add("Kotlin", kotlinSentences)
+	add("Clojure", clojureSentences)
 
 	return sources
 }
@@ -100,16 +164,21 @@ func readNewLineSource(sourceFilePath string) WordSource {
 		lines = append(lines, scanner.Text())
 	}
 
+	words := make([]WordEntry, 0, len(lines))
+	for _, line := range lines {
+		words = append(words, WordEntry{Text: line})
+	}
+
 	metadata := Metadata{
 		Name:       fh.Name(),
-		Size:       len(lines),
+		Size:       len(words),
 		PackagedAt: "1970-01-01T00:00:00Z",
 		Version:    1,
 	}
 
 	return WordSource{
 		Metadata: metadata,
-		Words:    lines,
+		Words:    words,
 	}
 }
 
@@ -121,14 +190,91 @@ func NewGenerator(paths []string) (g WordsGenerator) {
 	return g
 }
 
-func (this WordsGenerator) Generate(listName string) []rune {
-	pool := this.poolsJson[listName].Words
+func (this WordsGenerator) Generate(listName string) Generated {
+	source := this.poolsJson[listName]
+	pool := make([]WordEntry, len(source.Words))
+	copy(pool, source.Words)
 
-	rand.Seed(time.Now().UnixNano())
-	rand.Shuffle(len(pool), func(i, j int) { pool[i], pool[j] = pool[j], pool[i] })
+	if source.Metadata.Shuffle == nil || *source.Metadata.Shuffle {
+		rand.Seed(time.Now().UnixNano())
+		rand.Shuffle(len(pool), func(i, j int) { pool[i], pool[j] = pool[j], pool[i] })
+	}
 
 	takeAmount := min(this.Count, len(pool))
+	if takeAmount < 0 {
+		takeAmount = 0
+	}
 	words := pool[0:takeAmount]
 
-	return []rune(strings.Join(words, " "))
+	var text []rune
+	var colors []string
+	for idx, word := range words {
+		if idx > 0 {
+			text = append(text, ' ')
+			colors = append(colors, "")
+		}
+		text = append(text, []rune(word.Text)...)
+		colors = append(colors, word.runesColors()...)
+	}
+
+	return Generated{Text: text, Colors: colors}
+}
+
+var hexColor = regexp.MustCompile(`^#[0-9a-fA-F]{6}$`)
+
+func validColor(color string) bool {
+	return hexColor.MatchString(color)
+}
+
+func (entry WordEntry) runesColors() []string {
+	runes := []rune(entry.Text)
+	colors := make([]string, len(runes))
+
+	if validColor(entry.Color) {
+		for idx := range colors {
+			colors[idx] = entry.Color
+		}
+	}
+
+	position := 0
+	for _, span := range entry.Spans {
+		spanText := []rune(span[0])
+		color := span[1]
+		if len(spanText) == 0 || !validColor(color) {
+			continue
+		}
+
+		found := indexRunes(runes, spanText, position)
+		if found < 0 {
+			continue
+		}
+
+		for idx := found; idx < found+len(spanText); idx++ {
+			colors[idx] = color
+		}
+		position = found + len(spanText)
+	}
+
+	return colors
+}
+
+// indexRunes returns the first position of needle in haystack at or after from,
+// or -1 when the needle is not there.
+func indexRunes(haystack []rune, needle []rune, from int) int {
+	if from < 0 {
+		from = 0
+	}
+	for start := from; start+len(needle) <= len(haystack); start++ {
+		match := true
+		for offset := range needle {
+			if haystack[start+offset] != needle[offset] {
+				match = false
+				break
+			}
+		}
+		if match {
+			return start
+		}
+	}
+	return -1
 }
