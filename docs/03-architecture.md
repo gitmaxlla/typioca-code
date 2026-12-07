@@ -9,9 +9,6 @@
 рунам и рисует их. Поэтому подсветка работает офлайн, не добавляет зависимостей
 и не влияет на расчёт результатов.
 
-Схема выполнена на Mermaid, а не на PlantUML: она хранится прямо в Markdown
-и рендерится на GitHub без сборки.
-
 ```mermaid
 flowchart LR
     JSON[embedables/sentences/*.json] -->|go:embed| Loader[addEmbededSource]
