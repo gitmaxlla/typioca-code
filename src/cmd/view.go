@@ -4,14 +4,12 @@ import (
 	"fmt"
 	"math"
 	"regexp"
-	"sort"
 	"strconv"
 	"strings"
 
 	"github.com/charmbracelet/lipgloss"
 	"github.com/guptarohit/asciigraph"
 	"github.com/muesli/reflow/indent"
-	"github.com/muesli/reflow/wordwrap"
 )
 
 var (
@@ -487,29 +485,52 @@ func (base *TestBase) paragraphView(lineLimit int, styles Styles) string {
 
 func (base *TestBase) colorInput(styles Styles) string {
 	mistakes := toKeysSlice(base.mistakes.mistakesAt)
-	sort.Ints(mistakes)
+	mistakeAt := make(map[int]bool, len(mistakes))
+	for _, at := range mistakes {
+		mistakeAt[at] = true
+	}
 
 	var coloredInput strings.Builder
+	var run []rune
+	runColor := ""
+	runMistake := false
 
-	if len(mistakes) == 0 {
-		coloredInput.WriteString(styleAllRunes(base.inputBuffer, styles.correct))
-	} else {
-
-		previousMistake := -1
-
-		for _, mistakeAt := range mistakes {
-			sliceUntilMistake := base.inputBuffer[previousMistake+1 : mistakeAt]
-			mistakeSlice := base.wordsToEnter[mistakeAt : mistakeAt+1]
-
-			coloredInput.WriteString(styleAllRunes(sliceUntilMistake, styles.correct))
-			coloredInput.WriteString(style(string(mistakeSlice), styles.mistakes))
-
-			previousMistake = mistakeAt
+	flush := func() {
+		if len(run) == 0 {
+			return
 		}
 
-		inputAfterLastMistake := base.inputBuffer[previousMistake+1:]
-		coloredInput.WriteString(styleAllRunes(inputAfterLastMistake, styles.correct))
+		switch {
+		case runMistake:
+			coloredInput.WriteString(style(string(run), styles.mistakes))
+		case runColor != "" && styles.syntax != nil:
+			coloredInput.WriteString(styles.syntax(runColor)(string(run)).String())
+		default:
+			coloredInput.WriteString(styleAllRunes(run, styles.correct))
+		}
+		run = run[:0]
 	}
+
+	for idx := 0; idx < len(base.inputBuffer); idx++ {
+		mistake := mistakeAt[idx]
+		color := ""
+		if !mistake && idx < len(base.inColors) {
+			color = base.inColors[idx]
+		}
+
+		if mistake != runMistake || color != runColor {
+			flush()
+			runMistake = mistake
+			runColor = color
+		}
+
+		if mistake && idx < len(base.wordsToEnter) {
+			run = append(run, base.wordsToEnter[idx])
+		} else {
+			run = append(run, base.inputBuffer[idx])
+		}
+	}
+	flush()
 
 	return coloredInput.String()
 }
@@ -521,24 +542,158 @@ func (base *TestBase) colorCursor(styles Styles) string {
 }
 
 func (base *TestBase) colorWordsToEnter(styles Styles) string {
-	wordsToEnter := base.wordsToEnter[len(base.inputBuffer)+1:] // without cursor
+	start := len(base.inputBuffer) + 1 // skip the cursor
+	if start > len(base.wordsToEnter) {
+		start = len(base.wordsToEnter)
+	}
+	wordsToEnter := base.wordsToEnter[start:]
 
-	return style(string(wordsToEnter), styles.toEnter)
+	var colors []string
+	if start < len(base.inColors) {
+		colors = base.inColors[start:]
+	}
+
+	var acc strings.Builder
+	var run []rune
+	runColor := ""
+	flush := func() {
+		if len(run) == 0 {
+			return
+		}
+		if runColor == "" || styles.syntaxDim == nil {
+			acc.WriteString(style(string(run), styles.toEnter))
+		} else {
+			acc.WriteString(styles.syntaxDim(runColor)(string(run)).String())
+		}
+		run = run[:0]
+	}
+
+	for idx, char := range wordsToEnter {
+		color := ""
+		if idx < len(colors) {
+			color = colors[idx]
+		}
+		if color != runColor {
+			flush()
+			runColor = color
+		}
+		run = append(run, char)
+	}
+	flush()
+
+	return acc.String()
 }
 
 func wrapStyledParagraph(paragraph string, lineLimit int) string {
-	// XXX: Replace spaces, because wordwrap trims them out at the ends
-	paragraph = strings.ReplaceAll(paragraph, " ", "·")
+	if lineLimit <= 0 {
+		return paragraph
+	}
 
-	f := wordwrap.NewWriter(lineLimit)
-	f.Breakpoints = []rune{'·'}
-	f.KeepNewlines = false
-	f.Write([]byte(paragraph))
-	f.Close()
+	tokens := styledTokens(paragraph)
+	var out strings.Builder
+	line := make([]string, 0, lineLimit)
+	width := 0
+	lastSpace := -1
 
-	paragraph = strings.ReplaceAll(f.String(), "·", " ")
+	flush := func() {
+		for _, token := range line {
+			out.WriteString(token)
+		}
+		line = line[:0]
+		width = 0
+		lastSpace = -1
+	}
 
-	return paragraph
+	for _, token := range tokens {
+		if isAnsiToken(token) {
+			line = append(line, token)
+			continue
+		}
+
+		char := []rune(token)[0]
+		if char == '\n' {
+			flush()
+			out.WriteString("\n")
+			continue
+		}
+
+		for width+1 > lineLimit && len(line) > 0 {
+			if lastSpace >= 0 {
+				for _, part := range line[:lastSpace] {
+					out.WriteString(part)
+				}
+				out.WriteString("\n")
+
+				line = append(line[:0], line[lastSpace:]...)
+				width = visibleWidth(line)
+				lastSpace = lastSpaceIndex(line)
+			} else {
+				for _, part := range line {
+					out.WriteString(part)
+				}
+				out.WriteString("\n")
+				line = line[:0]
+				width = 0
+				lastSpace = -1
+			}
+		}
+
+		line = append(line, token)
+		width++
+		if char == ' ' {
+			lastSpace = len(line)
+		}
+	}
+	flush()
+
+	return out.String()
+}
+
+func styledTokens(styled string) []string {
+	runes := []rune(styled)
+	tokens := make([]string, 0, len(runes))
+	for idx := 0; idx < len(runes); {
+		if runes[idx] != '\x1b' {
+			tokens = append(tokens, string(runes[idx]))
+			idx++
+			continue
+		}
+
+		end := idx + 1
+		for end < len(runes) {
+			char := runes[end]
+			end++
+			if (char >= 0x40 && char <= 0x5a) || (char >= 0x61 && char <= 0x7a) {
+				break
+			}
+		}
+		tokens = append(tokens, string(runes[idx:end]))
+		idx = end
+	}
+	return tokens
+}
+
+func isAnsiToken(token string) bool {
+	return strings.HasPrefix(token, "\x1b")
+}
+
+func visibleWidth(tokens []string) int {
+	width := 0
+	for _, token := range tokens {
+		if !isAnsiToken(token) {
+			width++
+		}
+	}
+	return width
+}
+
+func lastSpaceIndex(tokens []string) int {
+	for idx := len(tokens) - 1; idx >= 0; idx-- {
+		if tokens[idx] == " " {
+			return idx + 1
+		}
+	}
+	return -1
 }
 
 func findCursorLine(lines []string, cursorAt int) int {

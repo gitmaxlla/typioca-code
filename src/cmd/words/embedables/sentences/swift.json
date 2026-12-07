@@ -1,0 +1,20 @@
+{
+  "metadata": {"name": "Swift", "size": 15, "packagedAt": "2026-12-07T00:00:00Z", "version": 1, "shuffle": false},
+  "words": [
+    { "text": "import Foundation", "colors": [["import", "#C678DD"], ["Foundation", "#E5C07B"]] },
+    { "text": "struct Player {", "colors": [["struct", "#C678DD"], ["Player", "#E5C07B"]] },
+    { "text": "let name: String", "colors": [["let", "#C678DD"], ["String", "#E5C07B"]] },
+    { "text": "var score: Int", "colors": [["var", "#C678DD"], ["Int", "#E5C07B"]] },
+    "}",
+    { "text": "func greet(player: Player) -> String {", "colors": [["func", "#C678DD"], ["greet", "#61AFEF"], ["Player", "#E5C07B"], ["String", "#E5C07B"]] },
+    { "text": "// build a welcome message", "colors": [["// build a welcome message", "#9DA5B4"]] },
+    { "text": "return \"Hello, \\(player.name)\"", "colors": [["return", "#C678DD"], ["\"Hello, \\(player.name)\"", "#98C379"]] },
+    "}",
+    { "text": "var score = 42", "colors": [["var", "#C678DD"], ["42", "#D19A66"]] },
+    { "text": "if score > 40 {", "colors": [["if", "#C678DD"], ["40", "#D19A66"]] },
+    { "text": "print(\"great score\")", "colors": [["print", "#61AFEF"], ["\"great score\"", "#98C379"]] },
+    "}",
+    { "text": "let players = [\"ann\", \"bob\"]", "colors": [["let", "#C678DD"], ["\"ann\"", "#98C379"], ["\"bob\"", "#98C379"]] },
+    { "text": "print(greet(player: Player(name: \"ann\", score: score)))", "colors": [["print", "#61AFEF"], ["greet", "#61AFEF"], ["Player", "#E5C07B"], ["\"ann\"", "#98C379"]] }
+  ]
+}

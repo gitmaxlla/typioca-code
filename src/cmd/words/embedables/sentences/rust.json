@@ -1,0 +1,20 @@
+{
+  "metadata": {"name": "Rust", "size": 15, "packagedAt": "2026-12-07T00:00:00Z", "version": 1, "shuffle": false},
+  "words": [
+    { "text": "use std::fmt;", "colors": [["use", "#C678DD"]] },
+    { "text": "fn main() {", "colors": [["fn", "#C678DD"], ["main", "#61AFEF"]] },
+    { "text": "let mut total = 0;", "colors": [["let", "#C678DD"], ["mut", "#C678DD"], ["0", "#D19A66"]] },
+    { "text": "for value in 1..=5 {", "colors": [["for", "#C678DD"], ["in", "#C678DD"], ["1", "#D19A66"], ["5", "#D19A66"]] },
+    "total += value;",
+    "}",
+    { "text": "println!(\"total: {}\", total);", "colors": [["println!", "#61AFEF"], ["\"total: {}\"", "#98C379"]] },
+    { "text": "// print a friendly message", "colors": [["// print a friendly message", "#9DA5B4"]] },
+    { "text": "let name = \"Rust\";", "colors": [["let", "#C678DD"], ["\"Rust\"", "#98C379"]] },
+    { "text": "if total > 10 {", "colors": [["if", "#C678DD"], ["10", "#D19A66"]] },
+    { "text": "println!(\"{} is ready\", name);", "colors": [["println!", "#61AFEF"], ["\"{} is ready\"", "#98C379"]] },
+    "}",
+    { "text": "let numbers: Vec<i32> = vec![1, 2, 3];", "colors": [["let", "#C678DD"], ["Vec", "#E5C07B"], ["i32", "#E5C07B"], ["vec!", "#61AFEF"], ["1", "#D19A66"], ["2", "#D19A66"], ["3", "#D19A66"]] },
+    { "text": "assert!(total == 15);", "colors": [["assert!", "#61AFEF"], ["15", "#D19A66"]] },
+    "}"
+  ]
+}
