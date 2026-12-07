@@ -4,7 +4,6 @@ import (
 	"fmt"
 	"math"
 	"regexp"
-	"sort"
 	"strconv"
 	"strings"
 
@@ -486,29 +485,52 @@ func (base *TestBase) paragraphView(lineLimit int, styles Styles) string {
 
 func (base *TestBase) colorInput(styles Styles) string {
 	mistakes := toKeysSlice(base.mistakes.mistakesAt)
-	sort.Ints(mistakes)
+	mistakeAt := make(map[int]bool, len(mistakes))
+	for _, at := range mistakes {
+		mistakeAt[at] = true
+	}
 
 	var coloredInput strings.Builder
+	var run []rune
+	runColor := ""
+	runMistake := false
 
-	if len(mistakes) == 0 {
-		coloredInput.WriteString(styleAllRunes(base.inputBuffer, styles.correct))
-	} else {
-
-		previousMistake := -1
-
-		for _, mistakeAt := range mistakes {
-			sliceUntilMistake := base.inputBuffer[previousMistake+1 : mistakeAt]
-			mistakeSlice := base.wordsToEnter[mistakeAt : mistakeAt+1]
-
-			coloredInput.WriteString(styleAllRunes(sliceUntilMistake, styles.correct))
-			coloredInput.WriteString(style(string(mistakeSlice), styles.mistakes))
-
-			previousMistake = mistakeAt
+	flush := func() {
+		if len(run) == 0 {
+			return
 		}
 
-		inputAfterLastMistake := base.inputBuffer[previousMistake+1:]
-		coloredInput.WriteString(styleAllRunes(inputAfterLastMistake, styles.correct))
+		switch {
+		case runMistake:
+			coloredInput.WriteString(style(string(run), styles.mistakes))
+		case runColor != "" && styles.syntax != nil:
+			coloredInput.WriteString(styles.syntax(runColor)(string(run)).String())
+		default:
+			coloredInput.WriteString(styleAllRunes(run, styles.correct))
+		}
+		run = run[:0]
 	}
+
+	for idx := 0; idx < len(base.inputBuffer); idx++ {
+		mistake := mistakeAt[idx]
+		color := ""
+		if !mistake && idx < len(base.inColors) {
+			color = base.inColors[idx]
+		}
+
+		if mistake != runMistake || color != runColor {
+			flush()
+			runMistake = mistake
+			runColor = color
+		}
+
+		if mistake && idx < len(base.wordsToEnter) {
+			run = append(run, base.wordsToEnter[idx])
+		} else {
+			run = append(run, base.inputBuffer[idx])
+		}
+	}
+	flush()
 
 	return coloredInput.String()
 }
@@ -538,10 +560,10 @@ func (base *TestBase) colorWordsToEnter(styles Styles) string {
 		if len(run) == 0 {
 			return
 		}
-		if runColor == "" || styles.syntax == nil {
+		if runColor == "" || styles.syntaxDim == nil {
 			acc.WriteString(style(string(run), styles.toEnter))
 		} else {
-			acc.WriteString(styles.syntax(runColor)(string(run)).String())
+			acc.WriteString(styles.syntaxDim(runColor)(string(run)).String())
 		}
 		run = run[:0]
 	}

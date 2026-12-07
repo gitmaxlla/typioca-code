@@ -27,7 +27,7 @@ func TestFR9ScenarioThroughTUI(t *testing.T) {
 
 	tm := teatest.NewTestModel(
 		t,
-		initialModel(termenv.TrueColor, termenv.TrueColor.Color("#ffffff"), 100, 40),
+		initialModel(termenv.TrueColor, termenv.TrueColor.Color("#ffffff"), true, 100, 40),
 		teatest.WithInitialTermSize(100, 40),
 	)
 
@@ -47,12 +47,21 @@ func TestFR9ScenarioThroughTUI(t *testing.T) {
 	teatest.WaitFor(t, tm.Output(), func(out []byte) bool {
 		plain := dropAnsiCodes(string(out))
 		return bytes.Contains([]byte(plain), []byte("package main")) &&
-			bytes.Contains(out, []byte(escapeFor(purple))) &&
+			bytes.Contains(out, []byte(escapeFor(dimHex(purple, true)))) &&
+			bytes.Contains(out, []byte(escapeFor(dimHex(green, true)))) &&
+			!bytes.Contains(out, []byte(escapeFor(purple)))
+	}, teatest.WithDuration(5*time.Second))
+
+	// Type the first lines and stop, so the renderer is guaranteed to flush a
+	// frame where the keyword and the string are already typed.
+	sendRunes(tm, `package main import "fmt"`)
+
+	teatest.WaitFor(t, tm.Output(), func(out []byte) bool {
+		return bytes.Contains(out, []byte(escapeFor(purple))) &&
 			bytes.Contains(out, []byte(escapeFor(green)))
 	}, teatest.WithDuration(5*time.Second))
 
-	fragment := `package main import "fmt" // add returns the sum of two numbers func add(a, b int) int {` + "     return a + b"
-	sendRunes(tm, fragment)
+	sendRunes(tm, ` // add returns the sum of two numbers func add(a, b int) int {`+" return a + b")
 
 	teatest.WaitFor(t, tm.Output(), func(out []byte) bool {
 		return bytes.Contains(out, []byte("accuracy:")) &&

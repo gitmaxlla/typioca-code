@@ -1,6 +1,7 @@
 package cmd
 
 import (
+	"fmt"
 	"time"
 
 	"github.com/bloznelis/typioca/cmd/words"
@@ -237,7 +238,38 @@ func paths(selections []WordsSelection) []string {
 	return acc
 }
 
-func initialModel(profile termenv.Profile, fore termenv.Color, width, height int) model {
+// dimMix is the share of the background colour mixed into pending text.
+// Dark terminals mix towards black, light ones towards white.
+const dimMix = 0.4
+
+func dimHex(hex string, dark bool) string {
+	var r, g, b uint8
+	if _, err := fmt.Sscanf(hex, "#%02x%02x%02x", &r, &g, &b); err != nil {
+		return hex
+	}
+
+	target := 255.0
+	if dark {
+		target = 0
+	}
+	mix := func(v uint8) uint8 {
+		return uint8(float64(v)*(1-dimMix) + target*dimMix)
+	}
+
+	return fmt.Sprintf("#%02x%02x%02x", mix(r), mix(g), mix(b))
+}
+
+func dimColor(profile termenv.Profile, c termenv.Color, dark bool) termenv.Color {
+	if _, ok := c.(termenv.NoColor); ok {
+		return c
+	}
+
+	return profile.Color(dimHex(termenv.ConvertToRGB(c).Hex(), dark))
+}
+
+func initialModel(profile termenv.Profile, fore termenv.Color, dark bool, width, height int) model {
+	dimFore := dimColor(profile, fore, dark)
+
 	return model{
 		width:  width,
 		height: height,
@@ -247,7 +279,7 @@ func initialModel(profile termenv.Profile, fore termenv.Color, width, height int
 				return termenv.String(str).Foreground(fore)
 			},
 			toEnter: func(str string) termenv.Style {
-				return termenv.String(str).Foreground(fore).Faint()
+				return termenv.String(str).Foreground(dimFore)
 			},
 			mistakes: func(str string) termenv.Style {
 				return termenv.String(str).Foreground(profile.Color("1")).Underline()
@@ -270,6 +302,12 @@ func initialModel(profile termenv.Profile, fore termenv.Color, width, height int
 			syntax: func(hex string) StringStyle {
 				return func(str string) termenv.Style {
 					return termenv.String(str).Foreground(profile.Color(hex))
+				}
+			},
+			syntaxDim: func(hex string) StringStyle {
+				dimmed := dimColor(profile, termenv.RGBColor(hex), dark)
+				return func(str string) termenv.Style {
+					return termenv.String(str).Foreground(dimmed)
 				}
 			},
 		},

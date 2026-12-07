@@ -40,6 +40,7 @@ type Styles struct {
 	greener      StringStyle
 	faintGreen   StringStyle
 	syntax       func(hex string) StringStyle
+	syntaxDim    func(hex string) StringStyle
 }
 
 type model struct {

@@ -35,7 +35,7 @@ func startConfigView(t *testing.T) *teatest.TestModel {
 
 	tm := teatest.NewTestModel(
 		t,
-		initialModel(termenv.Ascii, termenv.NoColor{}, 100, 40),
+		initialModel(termenv.Ascii, termenv.NoColor{}, true, 100, 40),
 		teatest.WithInitialTermSize(100, 40),
 	)
 

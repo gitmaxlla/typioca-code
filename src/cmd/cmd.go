@@ -10,6 +10,7 @@ import (
 	"time"
 
 	tea "github.com/charmbracelet/bubbletea"
+	"github.com/charmbracelet/lipgloss"
 	"github.com/charmbracelet/ssh"
 	"github.com/charmbracelet/wish"
 	bm "github.com/charmbracelet/wish/bubbletea"
@@ -44,6 +45,7 @@ var (
 					initialModel(
 						termenv.ColorProfile(),
 						termenv.ForegroundColor(),
+						lipgloss.HasDarkBackground(),
 						termWidth,
 						termHeight,
 					),
@@ -76,6 +78,7 @@ var (
 							return initialModel(
 									termenv.ANSI256,
 									termenv.ANSIWhite,
+									true, // the client terminal cannot be queried over SSH
 									pty.Window.Width,
 									pty.Window.Height,
 								),
