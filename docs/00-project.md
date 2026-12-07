@@ -184,7 +184,6 @@ make build
 - `README.md` — описание проекта.
 - `docs/01-requirements.md` — требования (lab-2).
 - `docs/diagrams/` — модели системы.
-- Черновики issue — в каталоге `issues/`.
 
 ## 16. Защита ветки master
 
