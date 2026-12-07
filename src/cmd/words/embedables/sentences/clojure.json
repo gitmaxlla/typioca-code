@@ -3,18 +3,18 @@
   "words": [
     { "text": "(ns demo.core)", "colors": [["ns", "#C678DD"]] },
     { "text": "(defn square [x]", "colors": [["defn", "#C678DD"], ["square", "#61AFEF"]] },
-    "  (* x x))",
+    "(* x x))",
     { "text": "(defn greet [name]", "colors": [["defn", "#C678DD"], ["greet", "#61AFEF"]] },
-    { "text": "  ;; build a greeting", "colors": [[";; build a greeting", "#9DA5B4"]] },
-    { "text": "  (str \"Hello, \" name))", "colors": [["str", "#61AFEF"], ["\"Hello, \"", "#98C379"]] },
+    { "text": ";; build a greeting", "colors": [[";; build a greeting", "#9DA5B4"]] },
+    { "text": "(str \"Hello, \" name))", "colors": [["str", "#61AFEF"], ["\"Hello, \"", "#98C379"]] },
     { "text": "(def numbers [1 2 3 4])", "colors": [["def", "#C678DD"], ["1", "#D19A66"], ["2", "#D19A66"], ["3", "#D19A66"], ["4", "#D19A66"]] },
     { "text": "(def squares (map square numbers))", "colors": [["def", "#C678DD"], ["map", "#61AFEF"], ["square", "#61AFEF"]] },
     { "text": "(println \"squares:\" squares)", "colors": [["println", "#61AFEF"], ["\"squares:\"", "#98C379"]] },
     { "text": "(defn adult? [age]", "colors": [["defn", "#C678DD"], ["adult?", "#61AFEF"]] },
-    { "text": "  (>= age 18))", "colors": [["18", "#D19A66"]] },
+    { "text": "(>= age 18))", "colors": [["18", "#D19A66"]] },
     { "text": "(if (adult? 20)", "colors": [["if", "#C678DD"], ["adult?", "#61AFEF"], ["20", "#D19A66"]] },
-    { "text": "  (println \"adult\")", "colors": [["println", "#61AFEF"], ["\"adult\"", "#98C379"]] },
-    { "text": "  (println \"minor\"))", "colors": [["println", "#61AFEF"], ["\"minor\"", "#98C379"]] },
+    { "text": "(println \"adult\")", "colors": [["println", "#61AFEF"], ["\"adult\"", "#98C379"]] },
+    { "text": "(println \"minor\"))", "colors": [["println", "#61AFEF"], ["\"minor\"", "#98C379"]] },
     { "text": "(println (greet \"Clojure\"))", "colors": [["println", "#61AFEF"], ["greet", "#61AFEF"], ["\"Clojure\"", "#98C379"]] }
   ]
 }
