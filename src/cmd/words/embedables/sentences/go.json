@@ -1,20 +1,20 @@
 {
   "metadata": {"name": "Go", "size": 15, "packagedAt": "2026-12-07T00:00:00Z", "version": 1, "shuffle": false},
   "words": [
-    { "text": "package main", "colors": [["package", "#C678DD"], ["main", "#E06C75"]] },
+    { "text": "package main", "colors": [["package", "#C678DD"]] },
     { "text": "import \"fmt\"", "colors": [["import", "#C678DD"], ["\"fmt\"", "#98C379"]] },
-    { "text": "// add returns the sum of two numbers", "colors": [["// add returns the sum of two numbers", "#7F848E"]] },
-    { "text": "func add(a, b int) int {", "colors": [["func", "#C678DD"], ["add", "#61AFEF"], ["(", "#ABB2BF"], ["a", "#E06C75"], [",", "#ABB2BF"], ["b", "#E06C75"], ["int", "#E5C07B"], [")", "#ABB2BF"], ["int", "#E5C07B"], ["{", "#ABB2BF"]] },
-    { "text": "    return a + b", "colors": [["return", "#C678DD"], ["a", "#E06C75"], ["+", "#ABB2BF"], ["b", "#E06C75"]] },
-    { "text": "}", "colors": [["}", "#ABB2BF"]] },
-    { "text": "func main() {", "colors": [["func", "#C678DD"], ["main", "#61AFEF"], ["(", "#ABB2BF"], [")", "#ABB2BF"], ["{", "#ABB2BF"]] },
-    { "text": "    total := add(2, 3)", "colors": [["total", "#E06C75"], [":", "#ABB2BF"], ["=", "#ABB2BF"], ["add", "#61AFEF"], ["(", "#ABB2BF"], ["2", "#D19A66"], [",", "#ABB2BF"], ["3", "#D19A66"], [")", "#ABB2BF"]] },
-    { "text": "    fmt.Println(\"total:\", total)", "colors": [["fmt", "#E06C75"], [".", "#ABB2BF"], ["Println", "#61AFEF"], ["(", "#ABB2BF"], ["\"total:\"", "#98C379"], [",", "#ABB2BF"], ["total", "#E06C75"], [")", "#ABB2BF"]] },
-    { "text": "    if total > 4 {", "colors": [["if", "#C678DD"], ["total", "#E06C75"], [">", "#ABB2BF"], ["4", "#D19A66"], ["{", "#ABB2BF"]] },
-    { "text": "        fmt.Println(\"big total\")", "colors": [["fmt", "#E06C75"], [".", "#ABB2BF"], ["Println", "#61AFEF"], ["(", "#ABB2BF"], ["\"big total\"", "#98C379"], [")", "#ABB2BF"]] },
-    { "text": "    }", "colors": [["}", "#ABB2BF"]] },
-    { "text": "}", "colors": [["}", "#ABB2BF"]] },
-    { "text": "var version = \"1.0\"", "colors": [["var", "#C678DD"], ["version", "#E06C75"], ["=", "#ABB2BF"], ["\"1.0\"", "#98C379"]] },
-    { "text": "const limit = 10", "colors": [["const", "#C678DD"], ["limit", "#E06C75"], ["=", "#ABB2BF"], ["10", "#D19A66"]] }
+    { "text": "// add returns the sum of two numbers", "colors": [["// add returns the sum of two numbers", "#9DA5B4"]] },
+    { "text": "func add(a, b int) int {", "colors": [["func", "#C678DD"], ["add", "#61AFEF"], ["int", "#E5C07B"], ["int", "#E5C07B"]] },
+    { "text": "    return a + b", "colors": [["return", "#C678DD"]] },
+    "}",
+    { "text": "func main() {", "colors": [["func", "#C678DD"], ["main", "#61AFEF"]] },
+    { "text": "    total := add(2, 3)", "colors": [["add", "#61AFEF"], ["2", "#D19A66"], ["3", "#D19A66"]] },
+    { "text": "    fmt.Println(\"total:\", total)", "colors": [["Println", "#61AFEF"], ["\"total:\"", "#98C379"]] },
+    { "text": "    if total > 4 {", "colors": [["if", "#C678DD"], ["4", "#D19A66"]] },
+    { "text": "        fmt.Println(\"big total\")", "colors": [["Println", "#61AFEF"], ["\"big total\"", "#98C379"]] },
+    "    }",
+    "}",
+    { "text": "var version = \"1.0\"", "colors": [["var", "#C678DD"], ["\"1.0\"", "#98C379"]] },
+    { "text": "const limit = 10", "colors": [["const", "#C678DD"], ["10", "#D19A66"]] }
   ]
 }

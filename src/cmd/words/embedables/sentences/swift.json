@@ -2,19 +2,19 @@
   "metadata": {"name": "Swift", "size": 15, "packagedAt": "2026-12-07T00:00:00Z", "version": 1, "shuffle": false},
   "words": [
     { "text": "import Foundation", "colors": [["import", "#C678DD"], ["Foundation", "#E5C07B"]] },
-    { "text": "struct Player {", "colors": [["struct", "#C678DD"], ["Player", "#E5C07B"], ["{", "#ABB2BF"]] },
-    { "text": "    let name: String", "colors": [["let", "#C678DD"], ["name", "#E06C75"], [":", "#ABB2BF"], ["String", "#E5C07B"]] },
-    { "text": "    var score: Int", "colors": [["var", "#C678DD"], ["score", "#E06C75"], [":", "#ABB2BF"], ["Int", "#E5C07B"]] },
-    { "text": "}", "colors": [["}", "#ABB2BF"]] },
-    { "text": "func greet(player: Player) -> String {", "colors": [["func", "#C678DD"], ["greet", "#61AFEF"], ["(", "#ABB2BF"], ["player", "#E06C75"], [":", "#ABB2BF"], ["Player", "#E5C07B"], [")", "#ABB2BF"], ["-", "#ABB2BF"], [">", "#ABB2BF"], ["String", "#E5C07B"], ["{", "#ABB2BF"]] },
-    { "text": "    // build a welcome message", "colors": [["// build a welcome message", "#7F848E"]] },
+    { "text": "struct Player {", "colors": [["struct", "#C678DD"], ["Player", "#E5C07B"]] },
+    { "text": "    let name: String", "colors": [["let", "#C678DD"], ["String", "#E5C07B"]] },
+    { "text": "    var score: Int", "colors": [["var", "#C678DD"], ["Int", "#E5C07B"]] },
+    "}",
+    { "text": "func greet(player: Player) -> String {", "colors": [["func", "#C678DD"], ["greet", "#61AFEF"], ["Player", "#E5C07B"], ["String", "#E5C07B"]] },
+    { "text": "    // build a welcome message", "colors": [["// build a welcome message", "#9DA5B4"]] },
     { "text": "    return \"Hello, \\(player.name)\"", "colors": [["return", "#C678DD"], ["\"Hello, \\(player.name)\"", "#98C379"]] },
-    { "text": "}", "colors": [["}", "#ABB2BF"]] },
-    { "text": "var score = 42", "colors": [["var", "#C678DD"], ["score", "#E06C75"], ["=", "#ABB2BF"], ["42", "#D19A66"]] },
-    { "text": "if score > 40 {", "colors": [["if", "#C678DD"], ["score", "#E06C75"], [">", "#ABB2BF"], ["40", "#D19A66"], ["{", "#ABB2BF"]] },
-    { "text": "    print(\"great score\")", "colors": [["print", "#61AFEF"], ["(", "#ABB2BF"], ["\"great score\"", "#98C379"], [")", "#ABB2BF"]] },
-    { "text": "}", "colors": [["}", "#ABB2BF"]] },
-    { "text": "let players = [\"ann\", \"bob\"]", "colors": [["let", "#C678DD"], ["players", "#E06C75"], ["=", "#ABB2BF"], ["[", "#ABB2BF"], ["\"ann\"", "#98C379"], [",", "#ABB2BF"], ["\"bob\"", "#98C379"], ["]", "#ABB2BF"]] },
-    { "text": "print(greet(player: Player(name: \"ann\", score: score)))", "colors": [["print", "#61AFEF"], ["(", "#ABB2BF"], ["greet", "#61AFEF"], ["(", "#ABB2BF"], ["player", "#E06C75"], [":", "#ABB2BF"], ["Player", "#61AFEF"], ["(", "#ABB2BF"], ["name", "#E06C75"], [":", "#ABB2BF"], ["\"ann\"", "#98C379"], [",", "#ABB2BF"], ["score", "#E06C75"], [":", "#ABB2BF"], ["score", "#E06C75"], [")", "#ABB2BF"], [")", "#ABB2BF"], [")", "#ABB2BF"]] }
+    "}",
+    { "text": "var score = 42", "colors": [["var", "#C678DD"], ["42", "#D19A66"]] },
+    { "text": "if score > 40 {", "colors": [["if", "#C678DD"], ["40", "#D19A66"]] },
+    { "text": "    print(\"great score\")", "colors": [["print", "#61AFEF"], ["\"great score\"", "#98C379"]] },
+    "}",
+    { "text": "let players = [\"ann\", \"bob\"]", "colors": [["let", "#C678DD"], ["\"ann\"", "#98C379"], ["\"bob\"", "#98C379"]] },
+    { "text": "print(greet(player: Player(name: \"ann\", score: score)))", "colors": [["print", "#61AFEF"], ["greet", "#61AFEF"], ["Player", "#E5C07B"], ["\"ann\"", "#98C379"]] }
   ]
 }
