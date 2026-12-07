@@ -5,6 +5,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/bloznelis/typioca/cmd/words"
 	"github.com/muesli/termenv"
 )
 
@@ -223,6 +224,87 @@ func TestWrapStyledParagraphKeepsTextAndWidth(t *testing.T) {
 		if width := len([]rune(dropAnsiCodes(line))); width > 40 {
 			t.Fatalf("line %d is %d characters wide: %q", idx, width, line)
 		}
+	}
+}
+
+func TestWrapClosesCursorStyleBeforeNewline(t *testing.T) {
+	styles := testStyles()
+	cursorSpace := style(" ", styles.cursor)
+	paragraph := strings.Repeat("a", 39) + cursorSpace + styles.syntax(purple)("bc").String()
+
+	wrapped := wrapStyledParagraph(paragraph, 40)
+	first, second, ok := strings.Cut(wrapped, "\n")
+	if !ok {
+		t.Fatalf("the paragraph did not wrap: %q", wrapped)
+	}
+	if !strings.HasSuffix(first, cursorSpace) {
+		t.Fatalf("the cursor space was split from its reset: %q", first)
+	}
+	if !strings.HasPrefix(second, "\x1b["+escapeFor(purple)+"m") {
+		t.Fatalf("the next line did not start with its own style: %q", second)
+	}
+}
+
+func TestWrapClosesMistakeStyleBeforeNewline(t *testing.T) {
+	styles := testStyles()
+	mistakeSpace := style(" ", styles.mistakes)
+	paragraph := strings.Repeat("a", 39) + mistakeSpace + styles.syntax(purple)("bc").String()
+
+	wrapped := wrapStyledParagraph(paragraph, 40)
+	first, _, ok := strings.Cut(wrapped, "\n")
+	if !ok {
+		t.Fatalf("the paragraph did not wrap: %q", wrapped)
+	}
+	if !strings.HasSuffix(first, mistakeSpace) {
+		t.Fatalf("the mistake space was split from its reset: %q", first)
+	}
+}
+
+func TestWrapKeepsDanglingStyleStartWithItsText(t *testing.T) {
+	styles := testStyles()
+	start := "\x1b[" + escapeFor(purple) + "m"
+	paragraph := strings.Repeat("a", 40) + styles.syntax(purple)("bc").String()
+
+	wrapped := wrapStyledParagraph(paragraph, 40)
+	first, second, ok := strings.Cut(wrapped, "\n")
+	if !ok {
+		t.Fatalf("the paragraph did not wrap: %q", wrapped)
+	}
+	if strings.Contains(first, start) {
+		t.Fatalf("the style start stayed on the closed line: %q", first)
+	}
+	if !strings.HasPrefix(second, start) {
+		t.Fatalf("the style start did not move with its text: %q", second)
+	}
+}
+
+func TestSwiftCursorSpacesSurviveWrapping(t *testing.T) {
+	styles := testStyles()
+	generator := words.NewGenerator(nil)
+	generator.Count = 15
+	generated := generator.Generate("Swift")
+	cursorSpace := style(" ", styles.cursor)
+
+	checked := 0
+	for idx, char := range generated.Text {
+		if char != ' ' {
+			continue
+		}
+		base := TestBase{
+			wordsToEnter: generated.Text,
+			inColors:     generated.Colors,
+			inputBuffer:  generated.Text[:idx],
+		}
+
+		wrapped := base.paragraphView(40, styles)
+		if !strings.Contains(wrapped, cursorSpace) {
+			t.Fatalf("cursor space at %d was split from its reset: %q", idx, wrapped)
+		}
+		checked++
+	}
+
+	if checked == 0 {
+		t.Fatal("the Swift set has no spaces")
 	}
 }
 

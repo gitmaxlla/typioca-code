@@ -619,22 +619,39 @@ func wrapStyledParagraph(paragraph string, lineLimit int) string {
 
 		for width+1 > lineLimit && len(line) > 0 {
 			if lastSpace >= 0 {
+				rest := line[lastSpace:]
+
+				// A style reset that follows the space belongs to the closed
+				// line. Leaving it on the next line lets the cursor or mistake
+				// style bleed across the newline.
+				closed := 0
+				for closed < len(rest) && isSGRReset(rest[closed]) {
+					closed++
+				}
+
 				for _, part := range line[:lastSpace] {
+					out.WriteString(part)
+				}
+				for _, part := range rest[:closed] {
 					out.WriteString(part)
 				}
 				out.WriteString("\n")
 
-				line = append(line[:0], line[lastSpace:]...)
+				line = append(line[:0], rest[closed:]...)
 				width = visibleWidth(line)
 				lastSpace = lastSpaceIndex(line)
 			} else {
-				for _, part := range line {
+				// A style start with no text after it would colour the line
+				// break itself, so keep it with the run it was meant to open.
+				body, tail := splitTrailingSGRStarts(line)
+				for _, part := range body {
 					out.WriteString(part)
 				}
 				out.WriteString("\n")
-				line = line[:0]
-				width = 0
-				lastSpace = -1
+
+				line = append(line[:0], tail...)
+				width = visibleWidth(line)
+				lastSpace = lastSpaceIndex(line)
 			}
 		}
 
@@ -675,6 +692,33 @@ func styledTokens(styled string) []string {
 
 func isAnsiToken(token string) bool {
 	return strings.HasPrefix(token, "\x1b")
+}
+
+func isSGR(token string) bool {
+	return strings.HasPrefix(token, "\x1b[") && strings.HasSuffix(token, "m")
+}
+
+func isSGRReset(token string) bool {
+	if !isSGR(token) {
+		return false
+	}
+
+	for _, param := range strings.Split(token[2:len(token)-1], ";") {
+		if param != "" && param != "0" {
+			return false
+		}
+	}
+	return true
+}
+
+// splitTrailingSGRStarts moves SGR sequences that sit at the very end of a line
+// to the next line, keeping them attached to the text they were meant to style.
+func splitTrailingSGRStarts(tokens []string) (body, tail []string) {
+	cut := len(tokens)
+	for cut > 0 && isSGR(tokens[cut-1]) && !isSGRReset(tokens[cut-1]) {
+		cut--
+	}
+	return tokens[:cut], tokens[cut:]
 }
 
 func visibleWidth(tokens []string) int {
