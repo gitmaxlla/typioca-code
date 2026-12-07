@@ -1,0 +1,23 @@
+#!/bin/sh
+set -u
+
+cd "$(dirname "$0")/../src" || exit 1
+
+out=$(mktemp)
+trap 'rm -f "$out"' EXIT
+
+go test -count=1 -v ./... >"$out" 2>&1
+status=$?
+
+cat "$out"
+
+# The TUI tests reset the terminal, so a top-level result line can start with
+# escape codes. Subtests are indented and are not counted here.
+passed=$(grep -c -E '^[^[:space:]]*--- PASS:' "$out")
+failed=$(grep -c -E '^[^[:space:]]*--- FAIL:' "$out")
+echo "PASSED: $passed"
+if [ "$failed" -gt 0 ]; then
+    echo "FAILED: $failed"
+fi
+
+exit "$status"

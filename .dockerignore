@@ -1,0 +1,10 @@
+.git
+.github
+docs
+issues
+execs
+**/execs
+tests/coverage.out
+tests/coverage-func.txt
+README.md
+CHANGELOG.md

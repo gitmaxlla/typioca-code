@@ -1,0 +1,32 @@
+services:
+  app:
+    build:
+      context: .
+      target: runtime
+      args:
+        VERSION: ${VERSION:-docker}
+    image: typioca:local
+    ports:
+      - "2229:2229"
+    volumes:
+      - typioca-data:/data
+    restart: unless-stopped
+
+  tests:
+    build:
+      context: .
+      target: test
+      args:
+        VERSION: test
+    image: typioca-tests:local
+    profiles: ["test"]
+    command: ["./scripts/test"]
+    working_dir: /app
+    environment:
+      HOME: /tmp
+      XDG_CACHE_HOME: /tmp/typioca-cache
+      XDG_CONFIG_HOME: /tmp/typioca-config
+    restart: "no"
+
+volumes:
+  typioca-data:
