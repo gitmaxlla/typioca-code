@@ -25,14 +25,14 @@
 ```text
 $ docker compose run --build --rm -T tests
 ...
-ok  	github.com/bloznelis/typioca/cmd	0.65s
-ok  	github.com/bloznelis/typioca/cmd/words	0.05s
-PASSED: 40
+ok  	github.com/bloznelis/typioca/cmd	0.68s
+ok  	github.com/bloznelis/typioca/cmd/words	0.06s
+PASSED: 47
 ```
 
-Все 40 тестов верхнего уровня прошли. `go vet ./...` завершился без замечаний.
-Покрытие после `make test`: `cmd` — 71.6 %, `cmd/words` — 72.9 %, суммарно
-73.4 %; отчёт лежит в `tests/`.
+Все 47 тестов верхнего уровня прошли. `go vet ./...` завершился без замечаний.
+Покрытие после `make test`: `cmd` — 73.3 %, `cmd/words` — 72.9 %, суммарно
+74.9 %; отчёт лежит в `tests/`.
 
 ## 3. Покрытие требований
 
@@ -52,8 +52,9 @@ PASSED: 40
 Дополнительно формат данных и перенос строк проверяют
 `src/cmd/words/colors_test.go`, `src/cmd/words/embedded_test.go` и
 `src/cmd/colors_view_test.go`: разбор строки и объекта, порядок частей,
-пропуск ненайденной части, битый hex, `shuffle:false`, ширина строки и позиция
-курсора.
+пропуск ненайденной части, битый hex, `shuffle:false`, ширина строки, позиция
+курсора и закрытие цвета до переноса, чтобы подсветка курсора и ошибки не
+переходила на следующую строку.
 
 ## 4. SSH-проверка
 
