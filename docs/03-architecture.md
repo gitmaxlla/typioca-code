@@ -23,6 +23,8 @@ flowchart LR
     Wrap --> View[View]
 ```
 
+`TestBase` — состояние теста: текст, цвета, введённый буфер и ошибки.
+
 ## 2. Данные
 
 `WordSource` содержит `Metadata` и `[]WordEntry`. Запись бывает трёх видов:
